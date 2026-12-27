@@ -536,7 +536,7 @@ export class ZerionAPI {
         }
 
         // Exponential backoff with jitter
-        const delay = this.retryDelay * Math.pow(2, attempt) + Math.random() * 100;
+        const delay = this.retryDelay * 2 ** attempt + Math.random() * 100;
         await new Promise(resolve => setTimeout(resolve, delay));
       }
     }
@@ -922,11 +922,7 @@ export class ZerionAPI {
    * @returns List of chains
    * @see https://developers.zerion.io/reference/listchains
    */
-  async listChains(
-    options: {
-      env?: Environment;
-    } = {},
-  ): Promise<ChainsResponse> {
+  async listChains(options: {env?: Environment} = {}): Promise<ChainsResponse> {
     return this.request('/v1/chains/', {
       headers: options.env ? {'X-Env': options.env} : undefined,
     });
@@ -1031,10 +1027,7 @@ export class ZerionAPI {
    * @see https://developers.zerion.io/reference/listgasprices
    */
   async listGasPrices(
-    options: {
-      chainIds?: string[];
-      gasTypes?: string[];
-    } = {},
+    options: {chainIds?: string[]; gasTypes?: string[]} = {},
   ): Promise<GasPricesResponse> {
     return this.request('/v1/gas-prices/', {
       queryParams: {

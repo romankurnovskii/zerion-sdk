@@ -12,10 +12,10 @@
     "start": "tsx src/bin.ts",
     "build": "tsc",
     "type-check": "tsc --noEmit",
-    "lint": "eslint \"{src,tests,example/src}/**/*.{ts,tsx}\"",
-    "lint:fix": "eslint --fix \"{src,tests,example/src}/**/*.{ts,tsx}\"",
-    "format": "prettier --write \"{src,tests,example/src}/**/*.{js,ts,jsx,tsx}\"",
-    "format:check": "prettier --check \"{src,tests,example/src}/**/*.{js,ts,jsx,tsx}\"",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -26,19 +26,14 @@
     "commander": "^15.1.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "@types/node": "^26.6.12",
-    "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.76.0",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-prettier": "^5.5.7",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
-    "prettier": "^3.10.3",
     "tsx": "^4.23.16",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
@@ -56,8 +51,7 @@
   ],
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
-      "eslint --fix",
-      "prettier --write"
+      "biome check --write"
     ]
   },
   "engines": {

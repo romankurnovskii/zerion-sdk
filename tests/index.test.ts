@@ -1,5 +1,5 @@
-import {describe, it, expect} from 'vitest';
-import {ZerionAPI, createZerionClient} from '../src';
+import {describe, expect, it} from 'vitest';
+import {createZerionClient, ZerionAPI} from '../src';
 
 describe('Zerion SDK', () => {
   it('should create a ZerionAPI instance with api key', () => {
